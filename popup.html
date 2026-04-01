@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Clear Site Data</title>
+  <style>
+    body { font-family: sans-serif; min-width: 240px; padding: 12px; }
+    label { display: block; margin-bottom: 8px; }
+    button {
+      margin-top: 10px;
+      width: 100%;
+      padding: 10px;
+      font-size: 14px;
+      background-color: #c82333;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    button:hover { background-color: #a71d2a; }
+  </style>
+</head>
+<body>
+  <h3>Clear Site Data</h3>
+  <label><input type="checkbox" id="cookies"> Cookies</label>
+  <label><input type="checkbox" id="localStorage"> Local Storage</label>
+  <label><input type="checkbox" id="browserStorage"> Browser Storage</label>
+  <button id="clearBtn">Clear Selected</button>
+
+  <script src="popup.js"></script>
+</body>
+</html>
