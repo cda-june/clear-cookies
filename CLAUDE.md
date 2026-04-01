@@ -8,11 +8,14 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Architecture
 
-Three files, no build step:
+No build step:
 
 - **manifest.json** — MV3 manifest. Permissions: `cookies`, `tabs`, `storage`, `scripting`, `activeTab`, plus `<all_urls>` host permission.
 - **popup.html** — Popup UI with three checkboxes (Cookies, Local Storage, Browser Storage) and a "Clear Selected" button.
-- **popup.js** — All logic. On click: clears selected data types for the active tab's domain. Checkbox state is persisted to `chrome.storage.local` between popup opens. Cookies default to checked; others default to unchecked.
+- **popup.js** — Popup logic. On click: clears selected data types for the active tab's domain. Checkbox state is persisted to `chrome.storage.local` between popup opens. Cookies default to checked; others default to unchecked. A second checkbox adds/removes the current hostname in `buttonHosts`.
+- **cookies.js** — shared `deleteAllCookies(hostname)`, used by the popup and the service worker.
+- **background.js** — service worker. Keeps a dynamically registered content script (`chrome.scripting.registerContentScripts`, id `clear-all-button`) matching the hosts in `buttonHosts`, and handles the `clearAll` message from it.
+- **content.js** — injects the floating "Clear All" button on the chosen sites.
 
 Icons in `icons/` (16, 32, 48, 128 px).
 
@@ -28,6 +31,7 @@ No build tools, bundler, or tests. Load as an unpacked extension:
 ## Chrome APIs Used
 
 - `chrome.cookies.getAll` / `chrome.cookies.remove` — cookie deletion by domain
+- `chrome.scripting.registerContentScripts` — shows the Clear All button on user-chosen sites
 - `chrome.scripting.executeScript` — runs `localStorage.clear()` / `sessionStorage.clear()` in the tab
 - `chrome.storage.local` — persists checkbox preferences
 - `chrome.tabs.query` — gets the active tab URL
